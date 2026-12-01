@@ -29,6 +29,9 @@ homebrew_installed_packages:
   - git-gui
   - graphviz
   - mas  # essential for this playbook to work
+  - node
+  - playwright-cli
+  - starship
   - tmux
   - tree  # nice little cli tool to show depth-indented listing of files
   - uv
@@ -55,6 +58,7 @@ homebrew_cask_apps:
   - figma
   - firefox
   - font-fira-code
+  - ghostty
   - google-chrome
   - google-drive
   - grandperspective
