@@ -28,6 +28,7 @@ homebrew_installed_packages:
   - fzf  # fuzzy finder; required for zoxide's interactive zi command
   - git-delta
   - git-gui
+  - gh
   - graphviz
   - mas  # essential for this playbook to work
   - node
@@ -229,7 +230,7 @@ configure_terminal: false
 ###############################################################################
 
 configure_osx: true
-osx_script: "{{ dotfiles_repo_local_destination }}/scripts/osx-defaults.sh --no-restart"
+osx_script: "{{ dotfiles_repo_local_destination }}/scripts-setup/osx-defaults.sh --no-restart"
 
 
 ###############################################################################

@@ -12,7 +12,7 @@ _I recommend watching some of  Jeff's ["Ansible 101" series](https://www.youtube
 
 1. Run through Apple's mandatory setup wizard.
 
-1. Avoid opening too many Finder windows before you have set Finder defaults that you are happy with, because the windows you have already opened will retain their config. (My `.osx-defaults.sh` script, which is invoked by this playbook, sets most of my preferred defaults.)
+1. Avoid opening too many Finder windows before you have set Finder defaults that you are happy with, because the windows you have already opened will retain their config. (My `osx-defaults.sh` script (in the dotfiles repo's `scripts-setup` folder), which is invoked by this playbook, sets most of my preferred defaults.)
 
 1. Sign into Internet Accounts:
 	- iCloud for everything except for Mail, Contacts, Calendar.
@@ -104,16 +104,17 @@ _I recommend watching some of  Jeff's ["Ansible 101" series](https://www.youtube
 	- Google Chrome: Sign in to sync, and get Bitwarden extension working, enable TouchID.
 	- Firefox: Sign in to sync, and get Bitwarden extension working, enable TouchID.
 	- Raycast: Grant Accessibility, sign in, enable Cloud Sync, set the keyboard shortcut.
-	- Raycast script commands: Cloud Sync doesn't sync script files (or, probably, the script folder setting), so once `~/coding/raycast-scripts` is on this Mac, add it in Raycast Settings → Script Commands → Add Script Directory (older versions: Extensions → + → Add Script Directory). Hotkeys and aliases for the scripts do sync.
+	- Raycast script commands: Cloud Sync doesn't sync script files (or, probably, the script folder setting), so once the dotfiles repo is on this Mac (the playbook clones it), add `~/coding/dotfiles/scripts-raycast` in Raycast Settings → Script Commands → Add Script Directory (older versions: Extensions → + → Add Script Directory). Hotkeys and aliases for the scripts do sync.
 	- Rectangle: Grant Accessibility, use Spectacle settings, add shortcuts for thirds/sixths.
 	- iTerm: Default Profile → Window → Transparency 15, Style 'Full-Width Top of Screen', Space 'All Spaces'; Terminal → Scrollback lines '20,000'.
 	- iTerm AI: Download the package ([link](https://iterm2.com/ai-plugin.html)), unzip and add to /Applications.
-	- Google Drive: Add my three accounts, Streaming mode, uncheck 'Prompt me to back up devices'. Create some convenience symlinks back into ~.
+	- Google Drive: Sign in to my three accounts and configure.
 	- iCloud Drive: In System Settings → Apple Account → iCloud → iCloud Drive, turn OFF 'Optimise Mac Storage'. When it's on, macOS quietly removes local copies of older Desktop/Documents files and keeps them only in iCloud, so Backblaze (which can only back up files that are actually on disk) silently stops backing them up.
 	- Backblaze: Find the installer, install, grant Accessibility, go Settings → 'Inherit Backup State' from the previous Mac.
+	- GitHub CLI: Run `gh auth login`, with SSH as usual.
 	- Claude Code: Install via curl (probably `curl -fsSL https://claude.ai/install.sh | bash`), as a brew installation would not stay up-to-date.
 	- VSCode: Add the Claude Code extension with `code --install-extension anthropic.claude-code`
-	- Once `~/coding` is on this Mac, run `~/coding/bin-scripts/update-bin-symlinks` (by its full path the first time) to link the scripts into `~/bin`.
+	- Once the dotfiles repo is on this Mac (the playbook clones it), run `~/coding/dotfiles/scripts-bin/update-bin-symlinks` (by its full path the first time) to link the scripts into `~/bin`.
 	- For everything else, just open the app, sign in, grant Accessibility as needed.
 
 1. 🚧 TODO: Transfer a copy of all non-Documents non-Desktop files into the `$HOME` folder.
