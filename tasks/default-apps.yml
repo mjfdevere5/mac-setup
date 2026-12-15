@@ -1,0 +1,6 @@
+---
+- name: Ensure default apps for file types are set.
+  command: >-
+    {{ homebrew_brew_bin_path | default('/opt/homebrew/bin') }}/duti
+    "{{ playbook_dir }}/files/default-apps.duti"
+  changed_when: false

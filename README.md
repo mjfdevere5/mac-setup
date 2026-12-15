@@ -26,12 +26,11 @@ _I recommend watching some of  Jeff's ["Ansible 101" series](https://www.youtube
 	```sh
 	xcode-select --install
 	```
-	
+
+	Wait for the installer to finish, then:
+
 	```sh
 	export PATH="$HOME/Library/Python/3.9/bin:/opt/homebrew/bin:$PATH"
-	```
-	
-	```sh
 	pip3 install ansible
 	```
 
@@ -44,29 +43,31 @@ _I recommend watching some of  Jeff's ["Ansible 101" series](https://www.youtube
 	```sh
 	ssh-keygen -t ed25519 -C "8040671+mjfdevere5@users.noreply.github.com"
 	```
-
+	
 	(Just hit enter through the options.)
+	
+	Copy the public key:
 
 	```sh
 	pbcopy < ~/.ssh/id_ed25519.pub
 	```
 
-	Paste this into [GitHub key settings](https://github.com/settings/keys), and test connection with:
+	Paste it into [GitHub key settings](https://github.com/settings/keys), and test connection with:
 	
 	```sh
 	ssh -T git@github.com
 	```
 
-1. Clone this repo, e.g.:
+1. Clone this repo and install requirements, e.g.:
 
 	```sh
-	mkdir -p ~/Coding && git clone git@github.com:mjfdevere5/mac-setup.git ~/Coding/mac-setup
+	mkdir -p ~/coding
+	git clone git@github.com:mjfdevere5/mac-setup.git ~/coding/mac-setup
 	```
 
-1. Install requirements:
-
 	```sh
-	cd ~/Coding/mac-setup && ansible-galaxy install -r requirements.yml
+	cd ~/coding/mac-setup
+	ansible-galaxy install -r requirements.yml
 	```
 
 1. Configure the playbook, by editing `config.yml`  to suit your needs. This will override the variables in `default.config.yml`. (I try not to touch the defaults, for ease of tracking the upstream repo.)
@@ -103,19 +104,21 @@ _I recommend watching some of  Jeff's ["Ansible 101" series](https://www.youtube
 	- Google Chrome: Sign in to sync, and get Bitwarden extension working, enable TouchID.
 	- Firefox: Sign in to sync, and get Bitwarden extension working, enable TouchID.
 	- Raycast: Grant Accessibility, sign in, enable Cloud Sync, set the keyboard shortcut.
+	- Raycast script commands: Cloud Sync doesn't sync script files (or, probably, the script folder setting), so once `~/coding/raycast-scripts` is on this Mac, add it in Raycast Settings → Script Commands → Add Script Directory (older versions: Extensions → + → Add Script Directory). Hotkeys and aliases for the scripts do sync.
 	- Rectangle: Grant Accessibility, use Spectacle settings, add shortcuts for thirds/sixths.
 	- iTerm: Default Profile → Window → Transparency 15, Style 'Full-Width Top of Screen', Space 'All Spaces'; Terminal → Scrollback lines '20,000'.
 	- iTerm AI: Download the package ([link](https://iterm2.com/ai-plugin.html)), unzip and add to /Applications.
 	- Google Drive: Add my three accounts, Streaming mode, uncheck 'Prompt me to back up devices'. Create some convenience symlinks back into ~.
+	- iCloud Drive: In System Settings → Apple Account → iCloud → iCloud Drive, turn OFF 'Optimise Mac Storage'. When it's on, macOS quietly removes local copies of older Desktop/Documents files and keeps them only in iCloud, so Backblaze (which can only back up files that are actually on disk) silently stops backing them up.
 	- Backblaze: Find the installer, install, grant Accessibility, go Settings → 'Inherit Backup State' from the previous Mac.
 	- Claude Code: Install via curl (probably `curl -fsSL https://claude.ai/install.sh | bash`), as a brew installation would not stay up-to-date.
 	- VSCode: Add the Claude Code extension with `code --install-extension anthropic.claude-code`
-	- Once Documents have synced, go to the `scripts` folder and run `update-bin-symlinks`.
+	- Once `~/coding` is on this Mac, run `~/coding/bin-scripts/update-bin-symlinks` (by its full path the first time) to link the scripts into `~/bin`.
 	- For everything else, just open the app, sign in, grant Accessibility as needed.
 
 1. 🚧 TODO: Transfer a copy of all non-Documents non-Desktop files into the `$HOME` folder.
 	- Archives [SHOULD LIVE ON A NAS]
-	- Coding [CAN ALSO BE CLONED IN, BUT MANUAL TRANSFER IS QUICKER]
+	- coding [CAN ALSO BE CLONED IN, BUT MANUAL TRANSFER IS QUICKER]
 	- Downloads [CONFIGURE TO SYNC WITH NAS]
 	- Movies (ignoring Apple's "TV" folder) [SHOULD LIVE ON A NAS]
 	- Music (ignoring Apple's "Music" folder) [SHOULD LIVE ON A NAS]

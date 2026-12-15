@@ -23,6 +23,7 @@
 homebrew_installed_packages:
   - atuin # shell history search; replaces ctrl-r
   - defaultbrowser
+  - duti # for setting default apps in bulk
   - ffmpeg
   - fzf  # fuzzy finder; required for zoxide's interactive zi command
   - git-delta
@@ -137,7 +138,7 @@ homebrew_use_brewfile: false  # default is true
 configure_dotfiles: true
 dotfiles_repo: "git@github.com:mjfdevere5/dotfiles.git"
 dotfiles_repo_accept_hostkey: true
-dotfiles_repo_local_destination: "~/Coding/dotfiles"
+dotfiles_repo_local_destination: "~/coding/dotfiles"
 dotfiles_repo_version: main  # I use main, not master
 dotfiles_home: "~"
 dotfiles_files:

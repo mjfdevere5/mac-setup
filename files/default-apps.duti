@@ -1,0 +1,77 @@
+# Default apps for file types, all in one place.
+# Applied by tasks/default-apps.yml, or by hand with:
+#   duti ~/coding/mac-setup/files/default-apps.duti
+# Format: <bundle id>  <file type or .extension>  <role>
+# Browser defaults are set separately (defaultbrowser).
+
+###############################################################################
+# Sublime Text: code, config and plain text                                   #
+###############################################################################
+
+# Files of no known type, incl. extensionless dotfiles (.gitignore, .zshrc, .env)
+com.sublimetext.4  public.data  all
+
+# Executable files with no extension (my bin scripts, e.g. sitrep, update-bin-symlinks).
+# Double-clicking these now opens them for editing instead of running them in Terminal.
+com.sublimetext.4  public.unix-executable  all
+
+# Python
+com.sublimetext.4  .py      all
+com.sublimetext.4  .pyi     all
+
+# Shell
+com.sublimetext.4  .sh      all
+com.sublimetext.4  .bash    all
+com.sublimetext.4  .zsh     all
+com.sublimetext.4  .fish    all
+
+# Data and config
+com.sublimetext.4  .json    all
+com.sublimetext.4  .jsonc   all
+com.sublimetext.4  .jsonl   all
+com.sublimetext.4  .yaml    all
+com.sublimetext.4  .yml     all
+com.sublimetext.4  .toml    all
+com.sublimetext.4  .ini     all
+com.sublimetext.4  .cfg     all
+com.sublimetext.4  .conf    all
+com.sublimetext.4  .env     all
+com.sublimetext.4  .xml     all
+com.sublimetext.4  .sql     all
+com.sublimetext.4  .j2      all
+com.sublimetext.4  .log     all
+com.sublimetext.4  .diff    all
+com.sublimetext.4  .patch   all
+com.sublimetext.4  .duti    all
+
+# Web
+com.sublimetext.4  .js      all
+com.sublimetext.4  .mjs     all
+com.sublimetext.4  .cjs     all
+com.sublimetext.4  .jsx     all
+com.sublimetext.4  .ts      all
+com.sublimetext.4  .tsx     all
+com.sublimetext.4  .css     all
+com.sublimetext.4  .scss    all
+
+# Other languages
+com.sublimetext.4  .rb      all
+com.sublimetext.4  .go      all
+com.sublimetext.4  .rs      all
+com.sublimetext.4  .c       all
+com.sublimetext.4  .h       all
+com.sublimetext.4  .cpp     all
+com.sublimetext.4  .hpp     all
+com.sublimetext.4  .java    all
+com.sublimetext.4  .kt      all
+com.sublimetext.4  .swift   all
+com.sublimetext.4  .lua     all
+com.sublimetext.4  .r       all
+com.sublimetext.4  .jl      all
+com.sublimetext.4  .clj     all
+com.sublimetext.4  .cljs    all
+com.sublimetext.4  .edn     all
+
+# Plain text
+com.sublimetext.4  public.plain-text  all
+com.sublimetext.4  .txt   all
