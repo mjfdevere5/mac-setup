@@ -1,0 +1,8 @@
+---
+- name: Link dotfiles into home folder.
+  command: >-
+    zsh "{{ dotfiles_repo_local_destination | expanduser
+    }}/scripts-setup/symlink-dotfiles.sh"
+  become: false
+  register: symlink_dotfiles
+  changed_when: "'Linked' in symlink_dotfiles.stdout"

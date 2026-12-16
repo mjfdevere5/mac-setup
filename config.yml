@@ -142,11 +142,8 @@ dotfiles_repo_accept_hostkey: true
 dotfiles_repo_local_destination: "~/coding/dotfiles"
 dotfiles_repo_version: main  # I use main, not master
 dotfiles_home: "~"
-dotfiles_files:
-  - .gitignore
-  - .gitconfig
-  - .zprofile
-  - .zshrc
+dotfiles_files: []  # linking is done by symlink-dotfiles.sh
+                    # in the dotfiles repo (see tasks/post/dotfiles.yml)
 
 
 ###############################################################################
@@ -301,4 +298,5 @@ sublime_package_control:
 # Post-provision                                                              #
 ###############################################################################
 
-post_provision_tasks: []
+post_provision_tasks:
+  - "{{ playbook_dir }}/tasks/post/*.yml"
