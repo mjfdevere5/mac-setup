@@ -72,7 +72,7 @@ _I recommend watching some of  Jeff's ["Ansible 101" series](https://www.youtube
 
 1. Configure the playbook, by editing `config.yml`  to suit your needs. This will override the variables in `default.config.yml`. (I try not to touch the defaults, for ease of tracking the upstream repo.)
 
-1. Run the playbook, entering macOS password (must be admin) when prompted:
+1. Run the playbook, entering macOS password (must be admin) when prompted. The first time, run it from Apple's Terminal app, not iTerm (or any other terminal app the playbook sets up): an app that's open while the playbook writes its settings can overwrite them when it quits.
 
 	```sh
 	ansible-playbook main.yml --ask-become-pass
@@ -106,7 +106,6 @@ _I recommend watching some of  Jeff's ["Ansible 101" series](https://www.youtube
 	- Raycast: Grant Accessibility, sign in, enable Cloud Sync, set the keyboard shortcut.
 	- Raycast script commands: Cloud Sync doesn't sync script files (or, probably, the script folder setting), so once the dotfiles repo is on this Mac (the playbook clones it), add `~/coding/dotfiles/scripts-raycast` in Raycast Settings → Script Commands → Add Script Directory (older versions: Extensions → + → Add Script Directory). Hotkeys and aliases for the scripts do sync.
 	- Rectangle: Grant Accessibility, use Spectacle settings, add shortcuts for thirds/sixths.
-	- iTerm: Default Profile → Window → Transparency 15, Style 'Full-Width Top of Screen', Space 'All Spaces'; Terminal → Scrollback lines '20,000'.
 	- iTerm AI: Download the package ([link](https://iterm2.com/ai-plugin.html)), unzip and add to /Applications.
 	- Google Drive: Sign in to my three accounts and configure.
 	- iCloud Drive: In System Settings → Apple Account → iCloud → iCloud Drive, turn OFF 'Optimise Mac Storage'. When it's on, macOS quietly removes local copies of older Desktop/Documents files and keeps them only in iCloud, so Backblaze (which can only back up files that are actually on disk) silently stops backing them up.
